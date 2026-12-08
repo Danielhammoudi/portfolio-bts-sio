@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Hammoudi – Portfolio</title>
+<meta name="claude:search" content="Portfolio web d'un étudiant en BTS SIO option SISR, préparé pour l'épreuve E5. On y trouve une présentation, un parcours, des ateliers professionnels (Active Directory, GLPI, sécurité, Cisco), un tableau de compétences E5, une page E6 en préparation une veille juridique RGPD/CNIL et un contact. Le style est sombre et high-tech, façon écran de supervision, avec un schéma réseau lumineux en illustration ; les projets montrent des captures d'écran agrandissables, des schémas (annuaire, cycle des tickets, GPO, câblage) et un extrait de configuration Cisco.">
+<meta name="description" content="Portfolio BTS SIO option SISR de Daniel Hammoudi : Active Directory, GLPI, GPO, Cisco, réseaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : pro et high-tech — un dossier technique présenté à un jury
+   IDEA   : un centre de supervision réseau (NOC), écran sombre et liaisons lumineuses
+   PICTURE: schéma de l'infrastructure DITS en néon sur grille
+   COLOUR+TYPE: fond #060a13, cyan #22d3ee, violet #a78bfa ; Exo 2 + JetBrains Mono
+   LAYOUT : héros pleine largeur + panneau, puis sections en bandes */
+:root{color-scheme:dark;--sea:#0a1322;--land:#060a13;--panel:#0d1729;--ink:#e6f1ff;--soft:#8fa6c4;--line:#1c2b45;--brown:#a78bfa;--route:#22d3ee;--glow:0 0 18px rgb(34 211 238/.35)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--land) radial-gradient(1200px 600px at 80% -10%,rgb(34 211 238/.10),transparent 60%);color:var(--ink);font:16px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--route)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--route);border-color:var(--route);color:#04121a;box-shadow:var(--glow)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--route);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgb(6 10 19/.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:10px max(5vw,16px)}
+.logo{font:600 16px "JetBrains Mono",monospace;text-decoration:none;color:var(--route)}
+.nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+.nav a:hover{color:var(--route)}
+@media(max-width:600px){.top{position:static}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#accueil">&gt; daniel.hammoudi_</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#presentation">Présentation</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#ateliers">Projets</a>
+    <a href="#e5">E5</a>
+    <a href="#e6">E6</a>
+    <a href="#competences">Compétences</a>
+    <a href="#veille">Veille</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--sea) linear-gradient(rgb(34 211 238/.06) 1px,transparent 1px) 0 0/40px 40px,var(--sea) linear-gradient(90deg,rgb(34 211 238/.06) 1px,transparent 1px) 0 0/40px 40px;position:relative;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:center}
+.legend{background:rgb(13 23 41/.85);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px rgb(34 211 238/.15),0 20px 50px rgb(0 0 0/.5);backdrop-filter:blur(6px)}
+.legend h1{font-size:clamp(36px,5vw,52px);background:linear-gradient(90deg,#e6f1ff,#22d3ee 70%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--route);margin-bottom:10px}
+.keys{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:6px;font-size:15px}
+.keys li{display:flex;gap:10px;align-items:center}
+.k{width:22px;height:4px;border-radius:2px;flex:none;background:var(--route)}
+.k.b{background:var(--brown)}.k.n{background:var(--ink);height:12px;width:12px;border-radius:3px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.map{position:relative;min-height:420px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .lbl{font:600 13px "JetBrains Mono",monospace;fill:var(--ink)}
+.map .sub{font:400 11px "JetBrains Mono",monospace;fill:var(--soft)}
+.route{stroke-dasharray:8 6;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.map{min-height:340px;order:-1}}
+</style>
+<section class="hero band" id="accueil"><div class="wrap">
+  <div class="legend">
+    <span class="tag">BTS SIO · option SISR · 2e année</span>
+    <h1>Daniel Hammoudi</h1>
+    <p class="lead">Étudiant à INGETIS Paris, je conçois, configure et sécurise des infrastructures systèmes et réseaux : Windows Server, Linux, Cisco.</p>
+    <ul class="keys">
+      <li><span class="k"></span>Liaisons et routage (Cisco, VLAN, DHCP)</li>
+      <li><span class="k b"></span>Services Windows et Linux (AD, DNS, GLPI)</li>
+      <li><span class="k n"></span>Équipements configurés en TP et en projet</li>
+    </ul>
+    <div class="cta">
+      <a class="btn main" href="cv.pdf" target="_blank" rel="noopener">Voir mon CV</a>
+      <a class="btn" href="#ateliers">Mes projets</a>
+    </div>
+  </div>
+  <div class="map" aria-label="Schéma de l'infrastructure du projet DITS">
+    <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" role="img">
+      <title>Infrastructure dits.com : serveur AD, switch L3, GLPI et deux VLAN clients</title>
+      <defs>
+        <radialGradient id="isl" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#0f2140"/><stop offset="1" stop-color="#060a13" stop-opacity=".6"/></radialGradient>
+        <g id="node"><rect x="-26" y="-20" width="52" height="40" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="-26" y="12" width="52" height="8" rx="3" fill="var(--ink)" opacity=".12"/></g>
+      </defs>
+      <path d="M40 120 C60 40 220 20 330 40 S600 40 610 150 S620 360 520 400 S200 430 90 390 S20 200 40 120Z" fill="url(#isl)" stroke="var(--brown)" stroke-width="1.5"/>
+      <g fill="none" stroke="var(--brown)" stroke-width="1" opacity=".45">
+        <path d="M80 130 C100 70 230 60 330 72 S560 80 570 160 S570 340 500 370 S220 395 120 360 S60 200 80 130Z"/>
+        <path d="M125 145 C140 105 240 98 330 106 S520 115 528 175 S520 315 470 336 S240 355 160 330 S110 210 125 145Z"/>
+        <path d="M175 165 C190 140 260 135 330 140 S470 150 476 190 S465 285 430 300 S260 315 200 296 S160 215 175 165Z"/>
+      </g>
+      <g stroke="var(--route)" stroke-width="3" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #22d3ee)">
+        <path class="route" d="M320 220 L150 115"/><path class="route" d="M320 220 L490 115"/>
+        <path class="route" d="M320 220 L175 335"/><path class="route" d="M320 220 L465 335"/>
+        <path class="route" d="M320 220 L320 60"/>
+      </g>
+      <g><circle cx="320" cy="60" r="20" fill="var(--sea)" stroke="var(--ink)" stroke-width="2"/><path d="M302 60h36M320 42c-8 10-8 26 0 36M320 42c8 10 8 26 0 36" stroke="var(--ink)" fill="none" stroke-width="1.5"/></g>
+      <text class="lbl" x="350" y="56">Internet (NAT)</text>
+      <use href="#node" x="150" y="115"/><text class="lbl" x="150" y="152" text-anchor="middle">SRV-AD</text><text class="sub" x="150" y="168" text-anchor="middle">AD DS · DNS · DHCP</text>
+      <use href="#node" x="490" y="115"/><text class="lbl" x="490" y="152" text-anchor="middle">GLPI</text><text class="sub" x="490" y="168" text-anchor="middle">Debian · LDAP</text>
+      <g transform="translate(320 220)"><rect x="-44" y="-16" width="88" height="32" rx="6" fill="var(--ink)"/><g stroke="var(--land)" stroke-width="2"><path d="M-30 -4h14M-30 4h14M16 -4h14M16 4h14"/></g></g>
+      <text class="lbl" x="320" y="256" text-anchor="middle">Switch L3 Cisco</text><text class="sub" x="320" y="272" text-anchor="middle">routage inter-VLAN</text>
+      <use href="#node" x="175" y="335"/><text class="lbl" x="175" y="372" text-anchor="middle">VLAN 10</text><text class="sub" x="175" y="388" text-anchor="middle">192.168.10.0/24</text>
+      <use href="#node" x="465" y="335"/><text class="lbl" x="465" y="372" text-anchor="middle">VLAN 20</text><text class="sub" x="465" y="388" text-anchor="middle">192.168.20.0/24</text>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.box ul{margin:0;padding-left:1.2em}.box li{margin-bottom:6px}
+</style>
+<section class="band" id="presentation"><div class="wrap">
+  <h2>Présentation</h2>
+  <div class="two">
+    <div>
+      <p>Je m'appelle Daniel Hammoudi et je suis en 2e année de BTS Services Informatiques aux Organisations (SIO) à INGETIS Paris, en option SISR. Après un parcours dans le commerce et la gestion, je me suis tourné vers l'informatique, qui me plaît pour son côté concret : monter un réseau, le faire fonctionner et le sécuriser.</p>
+      <p>Je suis motivé, rigoureux et curieux. Après le BTS, je souhaite poursuivre en <strong>licence professionnelle ou en bachelor</strong> dans l'administration systèmes, réseaux et cybersécurité.</p>
+    </div>
+    <div class="box">
+      <h3>Le BTS SIO en bref</h3>
+      <p>Un diplôme Bac+2 en deux ans qui forme aux métiers de l'informatique, avec deux options :</p>
+      <ul>
+        <li><strong>SISR</strong> (Solutions d'Infrastructure, Systèmes et Réseaux) : installer, administrer et sécuriser serveurs, postes et réseaux. <em>C'est mon option.</em></li>
+        <li><strong>SLAM</strong> (Solutions Logicielles et Applications Métiers) : développer des applications.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--route)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--land);border:3px solid var(--route);box-shadow:var(--glow)}
+.tl .d{font-weight:600;color:var(--brown);font-size:14px;white-space:nowrap}
+.tl h3{font-size:18px;margin:2px 0 4px}.tl p{margin:0;color:var(--soft);font-size:15px}
+.alt{background:var(--sea)}
+</style>
+<section class="band alt" id="parcours"><div class="wrap">
+  <h2>Parcours</h2>
+  <div class="two">
+    <div>
+      <h3>Expériences</h3>
+      <ol class="tl">
+        <li><span class="d">Juillet 2026</span><h3>Stage – HSCA, Bezons (95)</h3><p>Déploiement de la téléphonie IP Cisco. Usage professionnel de Microsoft Teams et Cisco Webex, avec des modules de formation Cisco Collaboration.</p></li>
+        <li><span class="d">Déc. 2024 – juin 2025</span><h3>CDI – Conseiller commercial, Domiciliation 92 (Asnières)</h3><p>Gestion du courrier, création de contrats de domiciliation, suivi de la relation client.</p></li>
+        <li><span class="d">Févr. – mai 2024</span><h3>Stage – G20, Paris 17e</h3><p>Gestion des rayons, réception des marchandises.</p></li>
+        <li><span class="d">Mai 2022</span><h3>Stage – Auto Deal, Clichy</h3><p>Assistant commercial automobile, registre des transactions.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Formation</h3>
+      <ol class="tl">
+        <li><span class="d">2025 – 2027</span><h3>BTS SIO option SISR – INGETIS Paris 5e</h3><p>Systèmes, réseaux, cybersécurité, projets en infrastructure virtualisée.</p></li>
+        <li><span class="d">2023 – 2024</span><h3>BTS MCO (1re année) – Lycée Albert de Mun, Paris 7e</h3><p>Management commercial opérationnel.</p></li>
+        <li><span class="d">2022 – 2023</span><h3>BTS Comptabilité et gestion – Lycée Albert de Mun</h3><p>Bases de gestion et de comptabilité.</p></li>
+      </ol>
+      <div class="box" style="margin-top:8px">
+        <h3>Formations suivies</h3>
+        <ul>
+          <li>Modules Cisco Collaboration (stage HSCA)</li>
+          <li>MOOC ANSSI SecNumacadémie et CNIL L'Atelier RGPD (voir <a href="#certifications">Certifications</a>)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.cert{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.cert .org{font:600 13px "JetBrains Mono",monospace;color:var(--route)}
+.cert h3{font-size:18px;margin:6px 0 10px}
+.cert table{font-size:14px;margin:0 0 14px}
+.cert th,.cert td{padding:6px 8px}
+.cert td.s{color:var(--route);font-weight:700}
+.cert p{font-size:15px;color:var(--soft)}
+.cert .btn{margin-top:auto;align-self:flex-start;min-height:40px;font-size:14px}
+</style>
+<section class="band" id="certifications"><div class="wrap">
+  <h2>Certifications et attestations</h2>
+  <p class="lead">Des formations en ligne officielles, suivies en parallèle du BTS, sur la cybersécurité et la protection des données.</p>
+  <div class="certs">
+    <article class="cert">
+      <span class="org">ANSSI · SecNumacadémie</span>
+      <h3>MOOC de sensibilisation à la sécurité numérique</h3>
+      <div class="scroll"><table><thead><tr><th>Module</th><th>Score</th></tr></thead><tbody>
+        <tr><td>Panorama de la SSI</td><td class="s">86 %</td></tr>
+        <tr><td>Sécurité de l'authentification</td><td class="s">88 %</td></tr>
+        <tr><td>Sécurité sur Internet</td><td class="s">90 %</td></tr>
+        <tr><td>Sécurité du poste de travail et nomadisme</td><td class="s">84 %</td></tr>
+      </tbody></table></div>
+      <p>Les 4 modules validés le 25 novembre 2025.</p>
+      <a class="btn" href="certifs/attestation-anssi-secnumacademie.pdf" target="_blank" rel="noopener">Voir l'attestation (PDF)</a>
+    </article>
+    <article class="cert">
+      <span class="org">CNIL · L'Atelier RGPD</span>
+      <h3>Module 1 : le RGPD et ses notions clés</h3>
+      <div class="scroll"><table><thead><tr><th>Date</th><th>Score</th></tr></thead><tbody>
+        <tr><td>25 novembre 2025</td><td class="s">87 %</td></tr>
+      </tbody></table></div>
+      <p>Les bases du RGPD : données personnelles, responsable de traitement, droits des personnes, sécurité des données.</p>
+      <a class="btn" href="certifs/attestation-cnil-module1-rgpd.pdf" target="_blank" rel="noopener">Voir l'attestation (PDF)</a>
+    </article>
+    <article class="cert">
+      <span class="org">CNIL · L'Atelier RGPD</span>
+      <h3>Module 6 : travail et données personnelles</h3>
+      <div class="scroll"><table><thead><tr><th>Date</th><th>Score</th></tr></thead><tbody>
+        <tr><td>2 décembre 2025</td><td class="s">97 %</td></tr>
+      </tbody></table></div>
+      <p>Les données des salariés : recrutement, contrôle de l'activité, outils informatiques au travail.</p>
+      <a class="btn" href="certifs/attestation-cnil-module6-travail.pdf" target="_blank" rel="noopener">Voir l'attestation (PDF)</a>
+    </article>
+  </div>
+</div></section>
+<style>
+.cards{display:grid;grid-template-columns:1fr;gap:24px}
+.card dl{max-width:900px}
+.card{background:linear-gradient(180deg,#0f1b30,var(--panel));border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:rgb(34 211 238/.5);box-shadow:var(--glow)}
+.card .num{font:600 14px "JetBrains Mono",monospace;color:var(--route)}
+.card h3{margin-top:4px}
+.card dl{margin:0 0 14px}.card dt{font-weight:600;font-size:14px;color:var(--brown);margin-top:10px}.card dd{margin:2px 0 0}
+.card ul{margin:4px 0 0;padding-left:1.15em}.card li{margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.chips span{font:600 12px "JetBrains Mono",monospace;padding:3px 10px;border-radius:99px;background:rgb(34 211 238/.08);border:1px solid rgb(34 211 238/.3);color:var(--route)}
+.more{margin-top:32px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}.jump a:hover{background:var(--route);border-color:var(--route);color:#04121a;box-shadow:var(--glow)}
+.card{scroll-margin-top:80px}
+.shot{margin:4px 0 14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sea)}
+.shot img{display:block;width:100%;height:200px;object-fit:cover;object-position:top left;cursor:zoom-in}
+.gal .wide img{height:260px}
+.shot figcaption{font-size:13px;color:var(--soft);padding:6px 10px;background:var(--panel)}
+.term{margin:4px 0 14px;background:#03060c;border:1px solid var(--line);color:#9ff5c8;border-radius:8px;padding:12px 14px;font:13px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre}
+.term b{color:#a78bfa;font-weight:400}
+.zoom{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.85);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.zoom.on{display:flex}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}.gal .shot{margin:0}.gal .wide{grid-column:1/-1}
+@media(max-width:600px){.gal{grid-template-columns:1fr}}
+.sch{max-width:900px;margin:4px 0 14px;border:1px dashed rgb(167 139 250/.6);border-radius:8px;padding:12px 14px;background:#08101e;font-size:14px}
+.sch .cap{display:block;font-size:12px;font-weight:600;color:var(--brown);margin-bottom:8px}
+.tree,.tree ul{list-style:none;margin:0;padding-left:16px}.tree{padding-left:0}
+.tree li{position:relative;padding:2px 0 2px 14px}.tree li::before{content:"";position:absolute;left:0;top:13px;width:9px;border-top:1px solid var(--soft)}
+.tree ul{border-left:1px solid var(--soft);margin-left:4px}
+.tree .ou{font-weight:600}.tree .g{color:var(--route);font-size:13px}.tree .u{color:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{padding:4px 10px;border-radius:99px;background:rgb(34 211 238/.1);border:1px solid rgb(34 211 238/.3);font-weight:600;font-size:13px}
+.flow i{font-style:normal;color:var(--route);font-weight:800}
+.sch table{font-size:13px;border:0}.sch th,.sch td{padding:5px 6px;text-align:left}
+.topo{width:100%;height:auto;display:block}
+.topo text{font:600 12px "JetBrains Mono",monospace;fill:var(--ink)}.topo .s{font-weight:400;fill:var(--soft);font-size:11px}.zoom img{max-width:100%;max-height:100%;border-radius:6px}
+.more ul{columns:2 300px;column-gap:40px;padding-left:1.2em}.more li{break-inside:avoid;margin-bottom:10px}
+</style>
+<section class="band" id="ateliers"><div class="wrap">
+  <h2>Mes projets</h2>
+  <p class="lead">Mes ateliers professionnels pour l'épreuve E5 : contexte, ce que j'ai fait, les outils utilisés et les preuves.</p>
+  <nav class="jump" aria-label="Accès rapide aux projets"><a href="#p-a1">A1 · Active Directory</a><a href="#p-a2">A2 · GLPI</a><a href="#p-a3">A3 · Cybersécurité</a><a href="#p-a4">A4 · Cisco</a><a href="#p-tp">Autres TP</a></nav>
+  <div class="cards">
+    <article class="card" id="p-a1">
+      <span class="num">A1</span><h3>Projet AD – infrastructure du client DITS</h3>
+      <dl>
+        <dt>Contexte</dt><dd>Technicien chez TIS-INGÉ, je conçois l'infrastructure interne de DITS (domaine <strong>dits.com</strong>), simulée sous VMware.</dd>
+        <dt>Réalisations</dt><dd><ul>
+          <li>Contrôleur de domaine <strong>SRV-DC01</strong> (Windows Server 2022) en IP fixe : AD DS, DNS, DHCP</li>
+          <li>UO <strong>DITS</strong> avec une sous-UO par service, plus Groupes, Ordinateurs et Serveurs</li>
+          <li>8 utilisateurs et 6 groupes globaux (GG_Commercial, GG_RH, GG_Stagiaires…), mot de passe à changer à la 1re connexion</li>
+          <li>Enregistrements DNS pour chaque machine, réservations DHCP pour les clients</li>
+          <li>Clients PC-WIN01 (Windows 10) et DEB-CLI01 (Debian, via realmd/sssd) joints au domaine</li>
+          <li>Tests : lecteurs P: et S: montés, accès refusé au partage d'un autre service</li>
+        </ul></dd>
+      </dl>
+      <div class="sch"><span class="cap">Plan d'adressage (réseau 192.168.108.0)</span>
+        <div class="scroll"><table><thead><tr><th>Machine</th><th>Rôle</th><th>Adresse IP</th></tr></thead><tbody>
+          <tr><td>SRV-DC01</td><td>AD DS, DNS, DHCP</td><td>192.168.108.10 (fixe)</td></tr>
+          <tr><td>PC-WIN01</td><td>Client Windows 10</td><td>192.168.108.101 (réservation DHCP)</td></tr>
+          <tr><td>DEB-CLI01</td><td>Client Debian + GLPI (alias glpi)</td><td>192.168.108.102 (réservation DHCP)</td></tr>
+          <tr><td>Étendue DHCP</td><td>Postes clients</td><td>192.168.108.100 à .150</td></tr>
+        </tbody></table></div></div>
+      <div class="gal"><figure class="shot wide"><img src="img/a1-uo.png" alt="UO de dits.com : DITS et ses sous-UO par service, compte svc-glpi" loading="lazy"><figcaption>UO de dits.com : DITS et ses sous-UO par service, compte svc-glpi</figcaption></figure><figure class="shot "><img src="img/a1-groupes.png" alt="Groupes de sécurité globaux GG_" loading="lazy"><figcaption>Groupes de sécurité globaux GG_</figcaption></figure><figure class="shot "><img src="img/a1-utilisateurs.png" alt="Les 8 utilisateurs listés avec Get-ADUser (service, fonction)" loading="lazy"><figcaption>Les 8 utilisateurs listés avec Get-ADUser (service, fonction)</figcaption></figure><figure class="shot "><img src="img/a1-membre.png" alt="Nathan Dubois, stagiaire : membre de GG_Commercial et GG_Stagiaires" loading="lazy"><figcaption>Nathan Dubois, stagiaire : membre de GG_Commercial et GG_Stagiaires</figcaption></figure><figure class="shot "><img src="img/a1-dns.png" alt="Zone DNS dits.com : enregistrements A et alias glpi" loading="lazy"><figcaption>Zone DNS dits.com : enregistrements A et alias glpi</figcaption></figure><figure class="shot "><img src="img/a1-dhcp-pool.png" alt="Étendue DHCP 192.168.108.100 à .150" loading="lazy"><figcaption>Étendue DHCP 192.168.108.100 à .150</figcaption></figure><figure class="shot "><img src="img/a1-dhcp-baux.png" alt="Baux DHCP : PC-WIN01 et deb-cli01 en réservation" loading="lazy"><figcaption>Baux DHCP : PC-WIN01 et deb-cli01 en réservation</figcaption></figure><figure class="shot "><img src="img/a1-dhcp-reservations.png" alt="Réservations DHCP : PC-WIN01 en .101, deb-cli01 en .102" loading="lazy"><figcaption>Réservations DHCP : PC-WIN01 en .101, deb-cli01 en .102</figcaption></figure><figure class="shot "><img src="img/a1-pc-domaine.png" alt="PC-WIN01 joint au domaine : nom complet PC-WIN01.dits.com" loading="lazy"><figcaption>PC-WIN01 joint au domaine : nom complet PC-WIN01.dits.com</figcaption></figure><figure class="shot "><img src="img/a1-debian-realm.png" alt="Client Debian joint au domaine : realm list" loading="lazy"><figcaption>Client Debian joint au domaine : realm list</figcaption></figure><figure class="shot "><img src="img/a1-debian-id.png" alt="id amartin sur la Debian : les groupes AD sont bien lus" loading="lazy"><figcaption>id amartin sur la Debian : les groupes AD sont bien lus</figcaption></figure><figure class="shot "><img src="img/a1-mdp.jpg" alt="Test : changement de mot de passe obligatoire à la 1re connexion" loading="lazy"><figcaption>Test : changement de mot de passe obligatoire à la 1re connexion</figcaption></figure><figure class="shot "><img src="img/a1-lecteurs.jpg" alt="Test : lecteurs réseau Personnel (P:) et Service RH (S:) montés" loading="lazy"><figcaption>Test : lecteurs réseau Personnel (P:) et Service RH (S:) montés</figcaption></figure><figure class="shot "><img src="img/a1-acces-refuse.png" alt="Test : accès refusé au partage Comptabilité, comme prévu" loading="lazy"><figcaption>Test : le partage Comptabilité est inaccessible pour cbernard (énumération basée sur l'accès : il ne le voit même pas)</figcaption></figure></div>
+      <div class="chips"><span>Windows Server 2022</span><span>Active Directory</span><span>PowerShell</span><span>VMware</span></div>
+    </article>
+    <article class="card" id="p-a2">
+      <span class="num">A2</span><h3>Projet GLPI – gestion de parc et assistance</h3>
+      <dl>
+        <dt>Contexte</dt><dd>Mettre en place un outil de gestion de parc et de tickets pour DITS.</dd>
+        <dt>Réalisations</dt><dd><ul>
+          <li>GLPI installé sur DEB-CLI01 (Debian) avec Apache, MariaDB et PHP, accessible via l'alias DNS <strong>glpi</strong></li>
+          <li>Annuaire LDAP vers srv-dc01.dits.com (port 389), base OU=DITS, compte de service <strong>svc-glpi</strong> : test de connexion réussi</li>
+          <li>Utilisateurs du domaine importés dans GLPI</li>
+          <li>Parc : SRV-DC01, PC-WIN01 et deb-cli01 inventoriés</li>
+          <li>Tickets : « Impossible de se connecter au domaine » résolu, « Demande d'installation OpenVPN » attribué au technicien</li>
+        </ul></dd>
+      </dl>
+      <div class="sch"><span class="cap">Schéma : cycle de vie d'un ticket GLPI</span>
+        <div class="flow"><span>Nouveau</span><i>→</i><span>En cours (attribué)</span><i>→</i><span>En attente</span><i>→</i><span>Résolu</span><i>→</i><span>Clos</span></div></div>
+      <div class="gal"><figure class="shot wide"><img src="img/a2-ldap-test.png" alt="Test de connexion à l'annuaire LDAP AD dits.com réussi" loading="lazy"><figcaption>Test de connexion à l'annuaire LDAP AD dits.com réussi</figcaption></figure><figure class="shot "><img src="img/a2-ldap-config.jpg" alt="Configuration de l'annuaire LDAP dans GLPI" loading="lazy"><figcaption>Configuration de l'annuaire LDAP dans GLPI</figcaption></figure><figure class="shot "><img src="img/a2-utilisateurs.png" alt="Utilisateurs AD importés dans GLPI" loading="lazy"><figcaption>Utilisateurs AD importés dans GLPI</figcaption></figure><figure class="shot "><img src="img/a2-parc.png" alt="Parc : les 3 machines inventoriées" loading="lazy"><figcaption>Parc : les 3 machines inventoriées</figcaption></figure><figure class="shot "><img src="img/a2-tickets.png" alt="Tableau des tickets" loading="lazy"><figcaption>Tableau des tickets</figcaption></figure><figure class="shot wide"><img src="img/a2-ticket-suivi.png" alt="Traitement du ticket « Impossible de se connecter au domaine » : diagnostic, réparation du canal sécurisé, vérification" loading="lazy"><figcaption>Traitement du ticket « Impossible de se connecter au domaine » : diagnostic, réparation du canal sécurisé, vérification</figcaption></figure></div>
+      <div class="chips"><span>GLPI</span><span>Debian</span><span>LDAP</span><span>MariaDB</span></div>
+    </article>
+    <article class="card" id="p-a3">
+      <span class="num">A3</span><h3>Projet cyber – sécuriser les postes et le réseau</h3>
+      <dl>
+        <dt>Contexte</dt><dd>Limiter les risques côté postes (GPO) et côté réseau (ACL Cisco).</dd>
+        <dt>Réalisations</dt><dd><ul>
+          <li>4 GPO liées au domaine : GPO_Mappage_Lecteurs, GPO_Blocage_Store, GPO_Blocage_USB_Stagiaires, GPO_Deploiement_OpenVPN</li>
+          <li>Blocage USB filtré sur le groupe GG_Stagiaires : « Toutes les classes de stockage amovible : refuser tous les accès »</li>
+          <li>OpenVPN déployé automatiquement pour l'Informatique et le Commercial</li>
+          <li>Vérification avec <code>gpresult /r</code> sur la session de Nathan Dubois : les 4 GPO s'appliquent</li>
+          <li>Listes de contrôle d'accès (ACL) entre VLAN sous Packet Tracer</li>
+        </ul></dd>
+      </dl>
+      <div class="sch"><span class="cap">GPO, cible et test de validation</span>
+        <div class="scroll"><table><thead><tr><th>GPO</th><th>Cible</th><th>Test</th></tr></thead><tbody>
+          <tr><td>Mappage des lecteurs</td><td>Par groupe</td><td>P: personnel + S: service visibles</td></tr>
+          <tr><td>Blocage du Store</td><td>Tous les clients</td><td>GPO appliquée (gpresult) ; blocage non garanti sur Windows 10 Pro</td></tr>
+          <tr><td>Déploiement OpenVPN</td><td>Informatique, Commercial</td><td>OpenVPN GUI installé</td></tr>
+          <tr><td>Blocage USB</td><td>GG_Stagiaires</td><td>GPO appliquée à ndubois (gpresult), paramètre « refuser tous les accès » activé</td></tr>
+        </tbody></table></div></div>
+      <div class="gal"><figure class="shot wide"><img src="img/a3-gpo-liste.png" alt="Les GPO de dits.com, toutes activées" loading="lazy"><figcaption>Les GPO de dits.com, toutes activées</figcaption></figure><figure class="shot "><img src="img/a3-gpo-usb.png" alt="Paramètre de GPO_Blocage_USB_Stagiaires" loading="lazy"><figcaption>Paramètre de GPO_Blocage_USB_Stagiaires</figcaption></figure><figure class="shot "><img src="img/a3-gpresult.png" alt="gpresult /r : les 4 GPO appliquées à Nathan Dubois" loading="lazy"><figcaption>gpresult /r : les 4 GPO appliquées à Nathan Dubois</figcaption></figure><figure class="shot wide"><img src="img/a3-openvpn.jpg" alt="OpenVPN GUI installé par GPO sur PC-WIN01" loading="lazy"><figcaption>OpenVPN GUI installé par GPO sur PC-WIN01</figcaption></figure></div>
+      <div class="chips"><span>GPO</span><span>ACL</span><span>Droits NTFS</span><span>RGPD</span></div>
+    </article>
+    <article class="card" id="p-a4">
+      <span class="num">A4</span><h3>Projet Cisco – routage inter-VLAN et DHCP</h3>
+      <dl>
+        <dt>Contexte</dt><dd>En classe, sur du vrai matériel Cisco, séparer deux réseaux utilisateurs et leur distribuer les adresses automatiquement.</dd>
+        <dt>Réalisations</dt><dd><ul>
+          <li>Switch d'accès L2 (2960) : VLAN 10 et 20, ports access, trunk 802.1Q</li>
+          <li>Switch L3 (3560) : <code>ip routing</code>, interfaces SVI comme passerelles</li>
+          <li>Pools DHCP par VLAN, passerelles exclues</li>
+          <li>Vérifications : <code>show vlan brief</code>, <code>show ip dhcp binding</code> ; procédure détaillée rédigée</li>
+        </ul></dd>
+      </dl>
+      <div class="sch"><span class="cap">Schéma : câblage du TP inter-VLAN (d'après ma procédure)</span>
+        <svg class="topo" viewBox="0 0 460 150" role="img" aria-label="PC VLAN 10 et VLAN 20 reliés au switch 2960, trunk vers le switch 3560">
+          <g fill="none" stroke-width="2.5"><path d="M70 40 L190 75" stroke="var(--soft)"/><path d="M70 115 L190 85" stroke="var(--soft)"/><path d="M250 80 L350 80" stroke="var(--route)" stroke-dasharray="7 5"/></g>
+          <rect x="20" y="25" width="54" height="30" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="47" y="44" text-anchor="middle">PC</text>
+          <rect x="20" y="100" width="54" height="30" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="47" y="119" text-anchor="middle">PC</text>
+          <text x="47" y="18" text-anchor="middle" class="s">VLAN 10 · Gi3/0/1-10</text><text x="47" y="145" text-anchor="middle" class="s">VLAN 20 · Gi3/0/11-20</text>
+          <rect x="190" y="65" width="60" height="30" rx="5" fill="var(--ink)"/><text x="220" y="84" text-anchor="middle" style="fill:var(--land)">2960</text><text x="220" y="112" text-anchor="middle" class="s">switch L2</text>
+          <text x="300" y="70" text-anchor="middle" class="s">trunk 802.1Q · Gi3/0/48</text>
+          <rect x="350" y="65" width="70" height="30" rx="5" fill="var(--ink)"/><text x="385" y="84" text-anchor="middle" style="fill:var(--land)">3560</text><text x="385" y="112" text-anchor="middle" class="s">L3 · SVI + DHCP</text>
+        </svg></div>
+      <pre class="term" aria-label="Extrait de configuration du switch L3"><b>! Switch L3 Cisco 3560</b>
+ip routing
+interface Vlan10
+ ip address 192.168.10.254 255.255.255.0
+ no shutdown
+interface Vlan20
+ ip address 192.168.20.254 255.255.255.0
+ no shutdown
+ip dhcp excluded-address 192.168.10.254
+ip dhcp pool VLAN10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.254
+ dns-server 1.1.1.1 8.8.8.8</pre>
+      <div class="gal"><figure class="shot wide"><img src="img/a4-switchs.jpg" alt="Le matériel : switch L3 Catalyst 3560 au-dessus du switch L2 Catalyst 2960-S, câble console branché" loading="lazy"><figcaption>Le matériel : switch L3 Catalyst 3560 au-dessus du switch L2 Catalyst 2960-S, câble console branché</figcaption></figure><figure class="shot "><img src="img/a4-cablage.jpg" alt="Câblage : liaison trunk entre le 2960 et le 3560 (ports 47-48)" loading="lazy"><figcaption>Câblage : liaison trunk entre le 2960 et le 3560 (ports 47-48)</figcaption></figure><figure class="shot "><img src="img/a4-packet-tracer.jpg" alt="Maquette préparée sous Packet Tracer : VLAN 10 Direction, VLAN 20 Compta" loading="lazy"><figcaption>Maquette préparée sous Packet Tracer : VLAN 10 Direction, VLAN 20 Compta</figcaption></figure><figure class="shot "><img src="img/a4-reset-routeur.png" alt="Remise à zéro en console avant configuration : erase startup-config puis reload" loading="lazy"><figcaption>Remise à zéro en console avant configuration : erase startup-config puis reload</figcaption></figure><figure class="shot "><img src="img/a4-reset-switch.png" alt="Même remise à zéro sur le switch" loading="lazy"><figcaption>Même remise à zéro sur le switch</figcaption></figure></div>
+      <div class="chips"><span>Cisco IOS</span><span>VLAN</span><span>Trunk</span><span>MobaXterm</span></div>
+    </article>
+  </div>
+  <div class="more" id="p-tp">
+    <h3>Autres travaux pratiques</h3>
+    <ul>
+      <li><strong>Découpage VLSM et routage RIPv2</strong> : 3 routeurs, 5 sous-réseaux, relais DHCP (<code>ip helper-address</code>) et serveur DHCP/DNS.</li>
+      <li><strong>Sous-réseaux, NAT et relais DHCP</strong> : découpage de 172.30.0.0, étendues DHCP sous Windows Server, accès internet des clients.</li>
+      <li><strong>Routage statique et DHCP</strong> sur un routeur, sous Packet Tracer.</li>
+      <li><strong>Linux : utilisateurs et droits</strong> : useradd, groupes, mots de passe, permissions.</li>
+      <li><strong>Partage de fichiers et habilitations</strong> : dossiers partagés, comptes en lecture seule et en écriture.</li>
+      <li><strong>Gestion de projet</strong> : découpage d'un projet en tâches (WBS) et suivi en Kanban, en équipe à distance.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;font-weight:600;color:var(--soft);vertical-align:bottom}
+td.y{color:var(--route);font-weight:800;font-size:18px;text-shadow:0 0 10px rgb(34 211 238/.6)}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+</style>
+<section class="band alt" id="e5"><div class="wrap">
+  <h2>Épreuve E5 – tableau de synthèse</h2>
+  <p class="lead">Chaque réalisation est rattachée aux compétences du bloc 1 du référentiel BTS SIO.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Réalisation</th><th>Gérer le patrimoine informatique</th><th>Répondre aux incidents et demandes</th><th>Présence en ligne de l'organisation</th><th>Travailler en mode projet</th><th>Mettre à disposition un service</th><th>Développement professionnel</th></tr></thead>
+    <tbody>
+      <tr><td>A1 – Projet AD (DITS)</td><td class="y">✓</td><td></td><td></td><td class="y">✓</td><td class="y">✓</td><td></td></tr>
+      <tr><td>A2 – GLPI</td><td class="y">✓</td><td class="y">✓</td><td></td><td class="y">✓</td><td class="y">✓</td><td></td></tr>
+      <tr><td>A3 – Sécurité GPO et ACL</td><td class="y">✓</td><td></td><td></td><td></td><td class="y">✓</td><td></td></tr>
+      <tr><td>A4 – Cisco inter-VLAN</td><td class="y">✓</td><td></td><td></td><td></td><td class="y">✓</td><td></td></tr>
+      <tr><td>Stage HSCA – téléphonie IP</td><td></td><td class="y">✓</td><td></td><td></td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Ce portfolio</td><td></td><td></td><td class="y">✓</td><td></td><td></td><td class="y">✓</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<style>
+.e6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.fiche{background:var(--panel);border:1px dashed rgb(34 211 238/.45);border-radius:12px;padding:24px}
+.fiche .top2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.fiche .num{font:600 14px "JetBrains Mono",monospace;color:var(--route)}
+.badge{font:600 12px "JetBrains Mono",monospace;padding:3px 10px;border-radius:99px;border:1px solid rgb(167 139 250/.5);color:var(--brown);background:rgb(167 139 250/.08)}
+.fiche dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.fiche dt{font-weight:600}.fiche dd{margin:0;color:var(--soft);font-style:italic}
+</style>
+<section class="band" id="e6"><div class="wrap">
+  <h2>Épreuve E6</h2>
+  <p class="lead">L'épreuve pratique de l'option SISR, présentée à partir de deux fiches de situation professionnelle : une sur le réseau, une sur le système. Mes sujets sont en cours de choix ; cette page sera complétée.</p>
+  <div class="e6">
+    <article class="fiche">
+      <div class="top2"><span class="num">Fiche de situation 1</span><span class="badge">En préparation</span></div>
+      <h3>Réseau</h3>
+      <dl><dt>Sujet</dt><dd>À définir</dd><dt>Contexte</dt><dd>À venir</dd><dt>Réalisations</dt><dd>À venir</dd><dt>Outils</dt><dd>À venir</dd><dt>Compétences</dt><dd>À venir</dd></dl>
+    </article>
+    <article class="fiche">
+      <div class="top2"><span class="num">Fiche de situation 2</span><span class="badge">En préparation</span></div>
+      <h3>Système</h3>
+      <dl><dt>Sujet</dt><dd>À définir</dd><dt>Contexte</dt><dd>À venir</dd><dt>Réalisations</dt><dd>À venir</dd><dt>Outils</dt><dd>À venir</dd><dt>Compétences</dt><dd>À venir</dd></dl>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.grid3 h3{font-size:17px;margin-bottom:8px}
+.grid3 .box p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section class="band" id="competences"><div class="wrap">
+  <h2>Compétences techniques</h2>
+  <div class="grid3">
+    <div class="box"><h3>Systèmes Windows</h3><p>Windows Server 2022, Active Directory (UO, groupes, comptes), DNS, DHCP, GPO, partages et droits NTFS, Windows 10/11.</p></div>
+    <div class="box"><h3>Linux</h3><p>Debian, gestion des utilisateurs, groupes et droits, intégration au domaine (realmd, sssd), Apache, MariaDB, PHP.</p></div>
+    <div class="box"><h3>Réseau</h3><p>TCP/IP, adressage et VLSM, VLAN et trunk 802.1Q, routage statique et RIPv2, routage inter-VLAN, DHCP et relais DHCP, NAT, ACL.</p></div>
+    <div class="box"><h3>Scripts et automatisation</h3><p>PowerShell : bases, création d'utilisateurs en masse depuis un fichier CSV, dossiers personnels.</p></div>
+    <div class="box"><h3>Outils</h3><p>VMware Workstation, VirtualBox, Cisco Packet Tracer, MobaXterm, PuTTY, GLPI, Microsoft Teams, Cisco Webex.</p></div>
+    <div class="box"><h3>Langues et savoir-être</h3><p>Français (langue maternelle), anglais B1, espagnol A1. Rigoureux, curieux, à l'aise avec le contact client.</p></div>
+  </div>
+</div></section>
+
+<style>
+.vk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,40px);align-items:start}
+.news{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.news li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--route);box-shadow:-6px 0 18px -10px #22d3ee;border-radius:8px;padding:18px 20px}
+.news .d{font-size:14px;font-weight:600;color:var(--brown);white-space:nowrap}
+.news h3{font-size:18px;margin:4px 0 8px}.news p{margin:0 0 8px;font-size:15px}
+.news .me{font-size:14px;color:var(--soft);margin:0}.news .me b{color:var(--ink)}
+.news .src{font-size:13px}
+.side .box+.box{margin-top:16px}
+@media(max-width:860px){.vk{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="veille"><div class="wrap">
+  <h2>Veille juridique : RGPD et CNIL</h2>
+  <p class="lead">Mise à jour : décembre 2026. En tant que technicien systèmes et réseaux, je suis directement concerné : c'est moi qui sécurise les serveurs, les comptes et les accès où sont stockées les données personnelles.</p>
+  <div class="vk">
+    <div class="side">
+      <div class="box"><h3>Le cadre en bref</h3><ul>
+        <li><strong>RGPD</strong> : règlement européen 2016/679, appliqué depuis le 25 mai 2018.</li>
+        <li><strong>CNIL</strong> : l'autorité française qui conseille, contrôle et sanctionne.</li>
+        <li><strong>Article 32</strong> : obligation de sécuriser les données.</li>
+        <li><strong>Articles 33 et 34</strong> : en cas de fuite, prévenir la CNIL sous 72 h et, si le risque est élevé, les personnes concernées.</li>
+      </ul></div>
+      <div class="box"><h3>Mes sources</h3><ul>
+        <li>Actualités et sanctions sur cnil.fr</li>
+        <li>Comité européen de la protection des données (CEPD)</li>
+        <li>ANSSI et CERT-FR pour le côté sécurité</li>
+        <li>Alertes Google « RGPD » et « CNIL sanction »</li>
+        <li>Fiches CNIL « Travail et données personnelles »</li>
+      </ul></div>
+    </div>
+    <ol class="news">
+      <li><span class="d">13 janvier 2026</span>
+        <h3>Free Mobile et Free sanctionnés de 42 millions d'euros</h3>
+        <p>En octobre 2024, un attaquant a accédé aux données de 24 millions de contrats d'abonnés, dont des IBAN. La CNIL a infligé 27 M€ à Free Mobile et 15 M€ à Free. Elle reproche une authentification au VPN de télétravail pas assez robuste, une détection des comportements anormaux inefficace, et une information insuffisante des abonnés touchés.</p>
+        <p class="me"><b>Ce que j'en retiens :</b> un VPN doit être protégé par une authentification forte (MFA) et les journaux doivent être surveillés. C'est directement lié au déploiement d'OpenVPN dans mon projet A3.</p>
+        <a class="src" href="https://www.cnil.fr/fr/sanction-free-2026" target="_blank" rel="noopener">Source : CNIL</a></li>
+      <li><span class="d">2025 – 2026</span>
+        <h3>Des sanctions de plus en plus lourdes</h3>
+        <p>En 2025, la CNIL a prononcé 83 sanctions pour environ 487 millions d'euros d'amendes, soit 8 fois plus qu'en 2024. Pour 2026, elle concentre ses contrôles sur le recrutement, le répertoire électoral unique, les fédérations sportives, et l'information et la transparence envers les personnes.</p>
+        <p class="me"><b>Ce que j'en retiens :</b> la sécurité des données n'est pas qu'une question technique. Une faille peut coûter très cher à l'entreprise.</p>
+        <a class="src" href="https://cms.law/en/int/publication/GDPR-Enforcement-Tracker-Report/france" target="_blank" rel="noopener">Source : CMS, GDPR Enforcement Tracker</a></li>
+      <li><span class="d">Nov. 2025 → aujourd'hui</span>
+        <h3>« Digital Omnibus » : le RGPD en cours de modification</h3>
+        <p>Le 19 novembre 2025, la Commission européenne a proposé de simplifier le RGPD : redéfinir la donnée personnelle (notamment pseudonymisée), alléger la notification des violations, revoir les cookies et faciliter l'entraînement des IA. En février 2026, les autorités européennes de protection des données (CEPD et EDPS) ont critiqué la nouvelle définition. Le 21 octobre 2026, les États membres ont arrêté leur position : ils gardent la définition actuelle mais acceptent un délai plus long pour notifier les violations. Le Parlement européen n'a pas encore voté.</p>
+        <p class="me"><b>Ce que j'en retiens :</b> les règles de notification des incidents pourraient changer. Une procédure de gestion des incidents devra être mise à jour.</p>
+        <a class="src" href="https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package" target="_blank" rel="noopener">Source : Parlement européen</a></li>
+      <li><span class="d">Dans mes projets</span>
+        <h3>Appliquer le RGPD au quotidien</h3>
+        <p>L'Active Directory et GLPI contiennent des données personnelles de salariés. Dans mes projets, j'applique la protection dès la conception : comptes nominatifs, mots de passe forts changés à la première connexion, droits limités par service, clés USB bloquées pour les stagiaires, partages accessibles uniquement à leur groupe.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--land)}
+.contact h2{color:var(--land)}
+.contact .two p{color:var(--land);opacity:.85}
+.contact a{color:var(--land)}
+.contact .btn{border-color:var(--land);color:var(--land)}
+.contact .btn.main{background:var(--route);border-color:var(--route);color:#04121a;box-shadow:var(--glow)}
+.clist{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:17px}
+.clist span{display:block;font-size:13px;opacity:.7}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <div class="two">
+    <div>
+      <p>Une question sur un projet, ou une proposition pour une licence pro, un bachelor ou une alternance ? Écrivez-moi.</p>
+      <div class="cta"><a class="btn main" href="mailto:danihammoudi7@gmail.com">M'écrire</a><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a></div>
+    </div>
+    <ul class="clist">
+      <li><span>Email</span><a href="mailto:danihammoudi7@gmail.com">danihammoudi7@gmail.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/Danielhammoudi" target="_blank" rel="noopener">github.com/Danielhammoudi</a></li>
+      <li><span>Ville</span>Clichy (92)</li>
+    </ul>
+  </div>
+</div></section>
+<footer>© 2026 Daniel Hammoudi · Portfolio BTS SIO option SISR · INGETIS Paris</footer>
+<div class="zoom" id="zoom" role="dialog" aria-label="Capture agrandie"><img alt=""></div>
+<script>{const z=document.getElementById('zoom'),zi=z.querySelector('img');
+document.addEventListener('click',e=>{const t=e.target;if(t.matches('.shot img')){zi.src=t.src;zi.alt=t.alt;z.classList.add('on')}else if(z.classList.contains('on')&&z.contains(t)){z.classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('on')});}</script>
+
+</body>
+</html>
